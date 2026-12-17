@@ -16,6 +16,9 @@
     --purple: #a78bfa;
     --dark: #49364f;
     --cream: #fff9f5;
+    --sage: #a9b9a2;
+    --rose-deep: #bd718e;
+    --ink-soft: #786779;
 }
 
 * {
@@ -65,7 +68,7 @@ section {
     margin-bottom: 40px;
 }
 
-/* Фоновое оформление */
+
 
 .floating {
     position: fixed;
@@ -84,7 +87,7 @@ section {
     50% { transform: translateY(-20px) rotate(12deg); }
 }
 
-/* Первый экран */
+
 
 .hero {
     min-height: 95vh;
@@ -172,7 +175,7 @@ section {
     box-shadow: 0 15px 30px #d78bb677;
 }
 
-/* Карточки */
+
 
 .cards {
     display: grid;
@@ -210,7 +213,7 @@ section {
     line-height: 1.6;
 }
 
-/* Досье */
+
 
 .dossier {
     background: #ffffffa6;
@@ -241,7 +244,7 @@ section {
     text-align: right;
 }
 
-/* Предсказания */
+
 
 .fortune-box {
     max-width: 650px;
@@ -264,7 +267,7 @@ section {
     padding: 20px 0;
 }
 
-/* Торт */
+
 
 .cake-area {
     text-align: center;
@@ -336,7 +339,7 @@ section {
     to { transform: rotate(-45deg) scale(1.15); }
 }
 
-/* Письмо */
+
 
 .letter-section {
     overflow: hidden;
@@ -424,7 +427,7 @@ section {
     font-weight: 700;
 }
 
-/* Само письмо */
+
 
 .letter-paper {
     position: absolute;
@@ -463,7 +466,7 @@ section {
     font-weight: 900;
 }
 
-/* Состояние открытого конверта */
+
 
 .envelope.open .envelope-flap {
     transform: rotateX(180deg);
@@ -486,7 +489,7 @@ section {
     margin-top: 190px;
 }
 
-/* Финал */
+
 
 .final-message {
     text-align: center;
@@ -509,7 +512,7 @@ section {
     font-size: 17px;
 }
 
-/* Подвал */
+
 
 footer {
     text-align: center;
@@ -517,7 +520,6 @@ footer {
     color: #a88fa8;
 }
 
-/* Конфетти */
 
 .confetti {
     position: fixed;
@@ -556,7 +558,7 @@ footer {
     transform: translate(-50%, 0);
 }
 
-/* Адаптивность */
+
 
 @media(max-width: 750px) {
     .cards {
@@ -591,10 +593,168 @@ footer {
         font-size: 16px;
     }
 }
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(ellipse at 50% 0%, #fff8df88, transparent 48%),
+        radial-gradient(circle at 5% 75%, #f5d9c955, transparent 28%);
+}
+.site-nav {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: min(900px, 94%);
+}
+.site-nav a {
+    text-decoration: none;
+    color: #876f80;
+    background: #ffffffb8;
+    border: 1px solid #fff;
+    border-radius: 30px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 800;
+    backdrop-filter: blur(8px);
+    transition: .25s;
+}
+.site-nav a:hover { background: white; transform: translateY(-2px); }
+.hero { padding-top: 110px; }
+.hero-label { background: #fffaf0; color: #b66f87; }
+.photo-frame { box-shadow: 0 15px 45px #c88d8b44, 0 0 0 9px #fff8f1aa; }
+.section-kicker {
+    text-align: center;
+    color: #b17e8e;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: 11px;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+.personal-note {
+    max-width: 760px;
+    margin: 0 auto 30px;
+    text-align: center;
+    color: #897987;
+    line-height: 1.8;
+}
+.card { background: #fffdf9dd; border-color: #fff8f2; }
+.card .card-tag {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #f9edf0;
+    color: #a97887;
+    font-size: 11px;
+    font-weight: 900;
+}
+.story-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    max-width: 900px;
+    margin: auto;
+}
+.story-card {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 24px;
+    border-radius: 24px;
+    background: #fffdf9d9;
+    border: 1px solid #fff;
+    box-shadow: 0 10px 32px #9f788012;
+}
+.story-icon {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #fff0e7, #f8e9f1);
+    font-size: 25px;
+}
+.story-card h3 {
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 16px;
+    margin: 2px 0 8px;
+}
+.story-card p { color: #8d7b87; line-height: 1.65; font-size: 14px; }
+.trip-card {
+    max-width: 850px;
+    margin: auto;
+    border-radius: 30px;
+    padding: 34px;
+    background: linear-gradient(130deg, #fffaf0, #f8edf1 58%, #f0edfa);
+    box-shadow: 0 14px 40px #987d8a18;
+}
+.trip-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 22px;
+}
+.trip-stop {
+    background: #ffffffb8;
+    border: 1px solid #fff;
+    border-radius: 20px;
+    padding: 20px;
+}
+.trip-stop strong { display: block; margin-bottom: 6px; color: #906b7c; }
+.trip-stop span { color: #8e7d89; font-size: 14px; line-height: 1.6; }
+.fortune-box { background: linear-gradient(135deg, #fffdf8, #fff0f3 60%, #f1edfa); }
+.final-message { background: linear-gradient(135deg, #fff0e9, #f9eaf0 55%, #efebfa); }
+.final-message .signature {
+    margin-top: 25px;
+    color: #ae7a8b;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: .04em;
+}
+button:focus-visible, a:focus-visible, .envelope:focus-visible {
+    outline: 3px solid #b89adf;
+    outline-offset: 4px;
+}
+@media (max-width: 750px) {
+    .site-nav { top: 12px; }
+    .site-nav a { padding: 7px 10px; font-size: 11px; }
+    .hero { padding-top: 125px; }
+    .story-grid, .trip-list { grid-template-columns: 1fr; }
+    .story-card { padding: 20px; }
+    .trip-card { padding: 24px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
 </style>
 </head>
 
 <body>
+
+<nav class="site-nav" aria-label="Навигация по странице">
+    <a href="#about">О Кате</a>
+    <a href="#little-things">Маленькие радости</a>
+    <a href="#adventures">Приключения</a>
+    <a href="#wish">Пожелание</a>
+</nav>
 
 <div class="floating f1">💗</div>
 <div class="floating f2">✨</div>
@@ -607,12 +767,13 @@ footer {
 
         <div class="hero-label">🎂 Сегодня особенный день</div>
 
-        <h1>Эй, <span>Катя!</span><br>Это твой день 💗</h1>
+        <h1><span>Катя</span><br>Это твой день 💗</h1>
 
         <p>
-            Во Вселенной сегодня произошло кое-что важное.
-            Один замечательный человек стал на год прекраснее,
-            а значит, пора немного праздновать!
+            Сегодня отличный повод напомнить тебе,
+            сколько вокруг может быть хорошего.
+            Пусть этот маленький уголок интернета подарит тебе улыбку,
+            немного уюта и ощущение настоящего праздника.
         </p>
 
         <div class="photo-frame">
@@ -626,51 +787,55 @@ footer {
     </div>
 </section>
 
-<!-- ПОЗДРАВИТЕЛЬНЫЕ КАРТОЧКИ -->
 
-<section>
+
+<section id="about">
     <div class="container">
 
-        <h2 class="section-title">Немного о виновнице торжества</h2>
-        <p class="section-subtitle">Объективная информация. Почти научное исследование.</p>
+        <div class="section-kicker">Немного наблюдений</div>
+        <h2 class="section-title">Немного о тебе, Катя</h2>
+        <p class="section-subtitle">Несколько деталей, которые запомнились</p>
 
         <div class="cards">
 
             <div class="card">
                 <div class="card-icon">🌷</div>
-                <h3>Уровень очарования</h3>
-                <p>Критически высокий. Может вызывать улыбку даже через экран.</p>
+                <h3>Свой уютный свет</h3>
+                <p>Большой свет? Не сегодня. Гораздо лучше - несколько любимых ламп и мягкая подсветка.</p>
+                <span class="card-tag">Команда уютного освещения</span>
             </div>
 
             <div class="card">
                 <div class="card-icon">✨</div>
-                <h3>Редкость персонажа</h3>
-                <p>Лимитированная серия. Повторный выпуск не предусмотрен.</p>
+                <h3>Взгляд через объектив</h3>
+                <p>Фотография уже была частью твоей истории - даже свадебная съемка успела показать свой характер 😄</p>
+                <span class="card-tag">Есть что вспомнить</span>
             </div>
 
             <div class="card">
                 <div class="card-icon">💫</div>
-                <h3>Запас магии</h3>
-                <p>Неизвестен. Учёные пока не смогли измерить.</p>
+                <h3>Главный источник контента</h3>
+                <p>Рилсы - это не просто приложение. Это, кажется, отдельный образ жизни 😂</p>
+                <span class="card-tag">Еще один? Ладно, последний</span>
             </div>
 
         </div>
     </div>
 </section>
 
-<!-- ДОСЬЕ -->
+
 
 <section>
     <div class="container">
 
-        <h2 class="section-title">Секретное досье 🕵️</h2>
-        <p class="section-subtitle">Материалы дела № 17-КАТЯ</p>
+        <h2 class="section-title">Маленькое досье 💌</h2>
+        <p class="section-subtitle">Составлено по следам приятных разговоров.</p>
 
         <div class="dossier">
 
             <div class="dossier-row">
                 <span>Имя объекта</span>
-                <strong>Екатерина 💗</strong>
+                <strong>Катя — и этим все сказано 💗</strong>
             </div>
 
             <div class="dossier-row">
@@ -679,18 +844,18 @@ footer {
             </div>
 
             <div class="dossier-row">
-                <span>Особые способности</span>
-                <strong>Украшать этот мир</strong>
+                <span>Особый талант</span>
+                <strong>Замечать уютные детали</strong>
             </div>
 
             <div class="dossier-row">
-                <span>Слабость</span>
-                <strong>Вкусняшки и комплименты 🍰</strong>
+                <span>Отношения с едой</span>
+                <strong>Вкусы специфичны. Отбор строгий 😂</strong>
             </div>
 
             <div class="dossier-row">
-                <span>Уровень опасности</span>
-                <strong>Опасно милая</strong>
+                <span>Стихия</span>
+                <strong>Мягкий свет и уютные вечера ✨</strong>
             </div>
 
             <div class="dossier-row">
@@ -702,13 +867,82 @@ footer {
     </div>
 </section>
 
-<!-- ПРЕДСКАЗАНИЯ -->
+
+
+<section id="little-things">
+    <div class="container">
+        <div class="section-kicker">То, что делает день уютнее</div>
+        <h2 class="section-title">Маленькие радости 🌷</h2>
+        <p class="section-subtitle">Кажется, счастье часто прячется именно в таких мелочах</p>
+
+        <div class="story-grid">
+            <article class="story-card">
+                <div class="story-icon">💡</div>
+                <div>
+                    <h3>Свет потеплее, пожалуйста</h3>
+                    <p>Ты говорила, что основной свет - зло, а спасение - в светильниках и подсветках. Пусть вокруг всегда будет именно тот свет, в котором хорошо</p>
+                </div>
+            </article>
+            <article class="story-card">
+                <div class="story-icon">📷</div>
+                <div>
+                    <h3>Поймать красивый момент</h3>
+                    <p>Ты занималась фотографией и даже пробовала снимать свадьбы. Пусть впереди будет больше кадров, которые хочется сохранить, и меньше стрессовых заказчиков 😅</p>
+                </div>
+            </article>
+            <article class="story-card">
+                <div class="story-icon">📱</div>
+                <div>
+                    <h3>«Ну все, последний рилс»</h3>
+                    <p>Пусть лента подкидывает только смешное, милое и действительно стоящее пересылки. А время от времени - что-то настолько смешное, что приходится делиться</p>
+                </div>
+            </article>
+            <article class="story-card">
+                <div class="story-icon">🌶️</div>
+                <div>
+                    <h3>Эксперименты с едой - осторожно</h3>
+                    <p>Желаю находить все больше блюд, которые попадают в список любимых</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+
+<section id="adventures">
+    <div class="container">
+        <div class="section-kicker">Впереди столько всего</div>
+        <h2 class="section-title">Карта будущих приключений 🧳</h2>
+        <p class="section-subtitle">Некоторые планы просто ждут своего идеального момента.</p>
+
+        <div class="trip-card">
+            <div style="text-align:center;font-size:42px;margin-bottom:12px">✈️ 🌍 ☀️</div>
+            <p style="text-align:center;line-height:1.8;color:#806f7d;max-width:650px;margin:auto">
+                Пусть однажды фраза «у меня большие планы по покорению Турции» превратится в фотографии,
+                впечатления и истории, которые захочется рассказывать снова и снова
+            </p>
+            <div class="trip-list">
+                <div class="trip-stop">
+                    <strong>Турция - большая цель</strong>
+                    <span>Пусть получится увидеть ее не только на картинках, а своими глазами</span>
+                </div>
+                <div class="trip-stop">
+                    <strong>Беларусь - пункт ожидания</strong>
+                    <span>Пусть поездка, которая пока не складывалась, наконец случится</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
 
 <section>
     <div class="container">
 
-        <h2 class="section-title">Предсказание от Вселенной 🔮</h2>
-        <p class="section-subtitle">Узнай, что приготовил тебе этот год</p>
+        <div class="section-kicker">Немного волшебства</div>
+        <h2 class="section-title">Послание от Вселенной 🔮</h2>
+        <p class="section-subtitle">Может быть, одно из этих предсказаний окажется удивительно точным</p>
 
         <div class="fortune-box">
 
@@ -726,7 +960,7 @@ footer {
     </div>
 </section>
 
-<!-- ТОРТ -->
+
 
 <section>
     <div class="container cake-area">
@@ -756,7 +990,7 @@ footer {
     </div>
 </section>
 
-<!-- ПИСЬМО -->
+
 
 <section class="letter-section">
     <div class="container">
@@ -773,29 +1007,32 @@ footer {
                 Нажми на конверт, чтобы открыть письмо ✨
             </p>
 
-            <div class="envelope" id="envelope" onclick="toggleLetter()">
+            <div class="envelope" id="envelope" role="button" tabindex="0"
+                 aria-label="Открыть письмо для Кати"
+                 onclick="toggleLetter()"
+                 onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleLetter(); }">
 
                 <div class="envelope-back"></div>
 
                 <div class="letter-paper">
 
-                    <h3>Дорогая Катя! 💗</h3>
+                    <h3>Катюшка! 💗</h3>
 
                     <p>
-                        С днём рождения!
+                        С днем рождения!
                     </p>
 
                     <p>
                         Желаю тебе побольше моментов, от которых
                         хочется улыбаться просто так. Пусть рядом
                         будут люди, с которыми легко, спокойно
-                        и весело.
+                        и весело
                     </p>
 
                     <p>
                         Пусть мечты постепенно становятся планами,
-                        планы — реальностью, а каждый новый день
-                        приносит что-нибудь приятное и неожиданное.
+                        планы - реальностью, а каждый новый день
+                        приносит что-нибудь приятное и неожиданное
                     </p>
 
                     <p>
@@ -805,7 +1042,6 @@ footer {
                     </p>
 
                     <p>
-                        Оставайся такой же замечательной.
                         И пусть этот год будет одним из самых
                         счастливых! 🌸
                     </p>
@@ -833,7 +1069,6 @@ footer {
     </div>
 </section>
 
-<!-- ФИНАЛ -->
 
 <section>
     <div class="container">
@@ -844,14 +1079,16 @@ footer {
                 🎉🎂💗
             </div>
 
-            <h2>С днём рождения, Катя!</h2>
+            <h2>С днем рождения, Катя!</h2>
 
             <p>
-                Пусть в твоей жизни будет столько счастья,
-                сколько звёзд на небе, столько поводов улыбаться,
-                сколько капель в океане, и немного больше
-                приятных сюрпризов, чем ты ожидаешь.
+                Пусть в жизни будет больше теплого света, красивых мест,
+                спонтанных поездок и людей, рядом с которыми спокойно
+                Пусть Турция и все остальные задуманные приключения
+                однажды станут воспоминаниями, а в галерее всегда
+                найдется место для новых счастливых кадров
             </p>
+            <div class="signature">И пусть каждый день будет немного добрее к тебе 💗</div>
 
             <div style="font-size:30px;margin-top:25px">
                 🌷✨🦋
@@ -863,17 +1100,17 @@ footer {
 </section>
 
 <footer>
-    Сделано с улыбкой специально для Кати 💗
+    Сделано с улыбкой специально для Екатерины Олеговны 💗
 </footer>
 
 <div class="toast" id="toast"></div>
 
 <script>
 
-/* ПРАЗДНИК */
+
 
 function celebrate() {
-    document.querySelector('.hero').scrollIntoView({
+    document.querySelector('#about').scrollIntoView({
         behavior: 'smooth'
     });
 
@@ -881,7 +1118,7 @@ function celebrate() {
     showToast('Праздник официально объявляется открытым! 🎉');
 }
 
-/* КОНФЕТТИ */
+
 
 function confetti() {
     const symbols = ['💗', '✨', '🌸', '🎉', '💜', '⭐'];
@@ -904,7 +1141,7 @@ function confetti() {
     }
 }
 
-/* УВЕДОМЛЕНИЕ */
+
 
 function showToast(message) {
     const toast = document.getElementById('toast');
@@ -917,19 +1154,19 @@ function showToast(message) {
     }, 3000);
 }
 
-/* ПРЕДСКАЗАНИЯ */
+
 
 const fortunes = [
-    'Тебя ждёт неожиданная приятная встреча. ✨',
-    'В этом году одна большая мечта станет ближе. 🌷',
-    'Впереди много поводов для искреннего смеха. 💗',
-    'Тебе улыбнётся удача. И не один раз! 🍀',
-    'Скоро произойдёт что-то, что заставит тебя сказать: «Вот это да!»',
-    'Тебя ждёт маленькое чудо в самый обычный день. 🦋',
-    'Вселенная настоятельно рекомендует чаще баловать себя. 🍰',
-    'Один из ближайших дней станет особенно счастливым. ☀️',
-    'Впереди новые впечатления и красивые воспоминания. 📸',
-    'Твой главный секрет успеха в этом году — оставаться собой. 💜'
+    'Турция однажды перестанет быть планом и станет твоим личным фотоальбомом. 🇹🇷',
+    'Впереди поездка, после которой галерея телефона попросит дополнительную память. 📸',
+    'Ты найдешь такое уютное место, что захочется оставить там частичку сердца. ✨',
+    'Однажды день будет состоять из красивого света, любимой музыки и полного отсутствия спешки. 💡',
+    'Тебя ждет много поводов смеяться — возможно, один из них снова окажется в Reels. 😂',
+    'В этом году появится новое увлечение или вернется то, по чему ты скучала. 🌷',
+    'Пусть рядом окажутся люди, с которыми можно быть собой — и смеяться над полной ерундой. 💗',
+    'Тебя ждут кадры, которые захочется распечатать, а не просто оставить в телефоне. 📷',
+    'Скоро найдется блюдо, которое пройдет твой строгий гастрономический кастинг. 🍓',
+    'Твои планы постепенно превращаются в истории. Главное — не забывай наслаждаться дорогой. 🦋'
 ];
 
 function getFortune() {
@@ -949,7 +1186,7 @@ function getFortune() {
     confetti();
 }
 
-/* СВЕЧА */
+
 
 let candleBlown = false;
 
@@ -973,7 +1210,7 @@ function blowCandles() {
         flame.classList.remove('out');
 
         message.textContent =
-            'Теперь можно загадать ещё одно желание!';
+            'Теперь можно загадать еще одно желание!';
 
         button.textContent = 'Задуть свечу! 💨';
 
@@ -981,7 +1218,7 @@ function blowCandles() {
     }
 }
 
-/* ОТКРЫТИЕ И ЗАКРЫТИЕ ПИСЬМА */
+
 
 function toggleLetter() {
     const envelope = document.getElementById('envelope');
@@ -996,7 +1233,7 @@ function toggleLetter() {
     }
 }
 
-/* ПРИВЕТСТВИЕ */
+
 
 window.addEventListener('load', () => {
     // Письмо всегда закрыто при загрузке страницы.
